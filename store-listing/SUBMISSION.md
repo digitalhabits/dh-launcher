@@ -19,21 +19,18 @@ A Release build for devices compiles without errors (`-configuration Release -sd
 
 ## Decided and done
 
-- Name on the App Store and on the phone: **DH Launcher**.
-- Bundle ID `org.digitalhabits.launcher`, widget `.widget`, App Group `group.org.digitalhabits.launcher`, team Centre for Digital Habits CIC (`JD647S9RT6`). Xcode registered the app IDs on the first archive.
-- Version 0.1, build 2. A signed Release archive builds (`scripts/upload-app-store.sh` archives and uploads).
-- The GitHub repo is public, so slide 5's "source code is open" is true.
+- Name on the App Store: **Digital Habits: Launcher** (like the other Digital Habits apps). Name on the home screen (under the icon): **DH Launcher** (`APP_DISPLAY_NAME`), since iOS cuts longer names off.
+- Bundle ID `org.digitalhabits.launcher`, widget `.widget`, App Group `group.org.digitalhabits.launcher`, team Centre for Digital Habits CIC (`JD647S9RT6`). App Apple ID 6837922861.
+- iPhone and iPad. 13" iPad screenshots: `screenshots/ipad-13/en/` (`DEVICE=ipad node scripts/store-assets.mjs`).
+- Version 0.1 (build 4) went live on 23 November 2026, released automatically after review. Not in China mainland (it would need a security assessment and an AI-content declaration); not offered on Mac or Vision Pro.
+- App Review contact: team@digitalhabits.org. Privacy: "Data Not Collected". Support URL digitalhabits.org, privacy policy digitalhabits.org/privacy-policy.
 
-## Still to do
+## Releasing an update
 
-1. **Create the app in App Store Connect**: Apps > + > New App. Platform iOS, name "DH Launcher", language English (UK), bundle ID `org.digitalhabits.launcher`, SKU e.g. `dh-launcher`, full access.
-2. **Upload the build**: `scripts/upload-app-store.sh`.
-3. **Test on a real iPhone** (via TestFlight or Xcode): Phone (`mobilephone://`, not verified on the simulator), the black flash on widget taps, and the Shortcut route.
-4. **Privacy policy and support URLs**: put `privacy-policy.md` on digitalhabits.org (date and contact email to fill in).
-5. **Fill in the version page**: subtitle, promotional text, description, keywords (from the `.txt` files), screenshots, App Preview video, support and privacy URLs, category Productivity, the review notes (`review-notes.txt`), and the build.
-6. **App Privacy**: "Data Not Collected". **Age rating**: none of the items (4+). **Price**: Free.
-7. **"Inspired by Olauncher for Android"** is in the Settings footer; keep or remove before submitting.
-8. **Submit for review.**
+1. Raise `MARKETING_VERSION` in `project.yml`, then `BUILD=1 scripts/upload-app-store.sh` (raise `BUILD` for each re-upload of the same version).
+2. In App Store Connect, add the new version (iOS App > +), fill in "What's New", attach the build, Add for Review, Submit.
+3. The app's name can only be changed while a version is being prepared (App Information > Name).
+4. From April 2027 uploads must be built with Xcode 27 (iOS 27 SDK) or later.
 
 ## Remake the pictures
 
