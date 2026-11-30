@@ -51,19 +51,23 @@ public struct LauncherSettings: Codable, Hashable, Sendable {
     public var fontStyle: FontStyle
     /// Show item names in lowercase (Olauncher style). Stored names keep their case.
     public var lowercaseNames: Bool
+    /// Send the anonymous daily usage count (see `UsagePing`). On by default.
+    public var usagePing: Bool
 
     public init(alignment: Alignment = .center,
                 textSize: TextSize = .medium,
                 showDate: Bool = false,
                 theme: Theme = .black,
                 fontStyle: FontStyle = .brand,
-                lowercaseNames: Bool = true) {
+                lowercaseNames: Bool = true,
+                usagePing: Bool = true) {
         self.alignment = alignment
         self.textSize = textSize
         self.showDate = showDate
         self.theme = theme
         self.fontStyle = fontStyle
         self.lowercaseNames = lowercaseNames
+        self.usagePing = usagePing
     }
 
     public static let `default` = LauncherSettings()
@@ -84,6 +88,7 @@ public struct LauncherSettings: Codable, Hashable, Sendable {
         theme = (try? c.decodeIfPresent(Theme.self, forKey: .theme)) ?? d.theme
         fontStyle = (try? c.decodeIfPresent(FontStyle.self, forKey: .fontStyle)) ?? d.fontStyle
         lowercaseNames = (try? c.decodeIfPresent(Bool.self, forKey: .lowercaseNames)) ?? d.lowercaseNames
+        usagePing = (try? c.decodeIfPresent(Bool.self, forKey: .usagePing)) ?? d.usagePing
     }
 }
 

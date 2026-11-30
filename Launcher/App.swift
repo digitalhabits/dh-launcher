@@ -13,6 +13,7 @@ struct LauncherApp: App {
                 .onOpenURL { model.handle(url: $0) }
                 .onChange(of: scenePhase) { _, phase in
                     switch phase {
+                    case .active: model.didBecomeActive()
                     case .background: model.didEnterBackground()
                     default: break
                     }

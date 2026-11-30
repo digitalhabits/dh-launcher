@@ -11,7 +11,7 @@ What is ready in this folder, and what only the owner can do.
 | Subtitle (29/30), promotional text (163/170), keywords (98/100), description | `subtitle.txt`, `promotional_text.txt`, `keywords.txt`, `description.txt` |
 | Notes for App Review | `review-notes.txt` |
 | Privacy policy (draft) | `privacy-policy.md` |
-| Privacy manifests (no data, no tracking, no required-reason APIs) | `Launcher/PrivacyInfo.xcprivacy`, `LauncherWidget/PrivacyInfo.xcprivacy` |
+| Privacy manifests (app: anonymous usage count, not linked, no tracking, UserDefaults CA92.1; widget: no data) | `Launcher/PrivacyInfo.xcprivacy`, `LauncherWidget/PrivacyInfo.xcprivacy` |
 | No export-compliance question on upload | `ITSAppUsesNonExemptEncryption: false` in `project.yml` |
 | Category: Productivity | `LSApplicationCategoryType` in `project.yml` |
 
@@ -23,7 +23,7 @@ A Release build for devices compiles without errors (`-configuration Release -sd
 - Bundle ID `org.digitalhabits.launcher`, widget `.widget`, App Group `group.org.digitalhabits.launcher`, team Centre for Digital Habits CIC (`JD647S9RT6`). App Apple ID 6837922861.
 - iPhone and iPad. 13" iPad screenshots: `screenshots/ipad-13/en/` (`DEVICE=ipad node scripts/store-assets.mjs`).
 - Version 0.1 (build 4) went live on 23 November 2026, released automatically after review. Not in China mainland (it would need a security assessment and an AI-content declaration); not offered on Mac or Vision Pro.
-- App Review contact: team@digitalhabits.org. Privacy: "Data Not Collected". Support URL digitalhabits.org, privacy policy digitalhabits.org/privacy-policy.
+- App Review contact: team@digitalhabits.org. Privacy: "Data Not Collected" up to 0.1.1; from the version with the usage count, "Usage Data > Product Interaction", not linked to the user, not used for tracking, purpose Analytics. Support URL digitalhabits.org, privacy policy digitalhabits.org/privacy-policy.
 
 ## Releasing an update
 

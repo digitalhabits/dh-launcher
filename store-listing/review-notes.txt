@@ -16,4 +16,4 @@ Shortcuts
 For apps with no URL scheme, the app tells the user how to make a Shortcut with the "Open App" action and opens it with shortcuts://run-shortcut?name=... The app does not make or change Shortcuts itself.
 
 Privacy
-The app collects no data and makes no network requests. Item names and settings are stored in the app's App Group container on the device. The app does not list installed apps and does not use canOpenURL.
+The app collects no personal data. Its only network request is an anonymous daily usage count (product, platform and a random ID that changes every month) to plan.digitalhabits.org, which the user can turn off in Settings. Item names and settings are stored in the app's App Group container on the device. The app does not list installed apps and does not use canOpenURL.

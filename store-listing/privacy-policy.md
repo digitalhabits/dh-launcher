@@ -4,8 +4,11 @@
 
 DH Launcher collects no personal data.
 
-- **No data leaves your device.** The app makes no network requests. It has no
-  analytics, no advertising and no crash reporting.
+- **One anonymous count a day.** At most once a day, the app sends a count to
+  digitalhabits.org: the name of the app, "ios", and a random ID that changes
+  every month. It sends nothing about your apps, your list or your device, and
+  the server keeps no address. You can turn it off in Settings. The app has no
+  advertising and no crash reporting.
 - **What the app stores.** The names of the apps you add, how to open them,
   and your settings. These are kept only on your iPhone, in storage that the
   app shares with its own widget. Deleting the app deletes them.

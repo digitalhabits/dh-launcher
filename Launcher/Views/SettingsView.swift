@@ -30,6 +30,11 @@ struct SettingsView: View {
                 Toggle("Show date in widget", isOn: binding(\.showDate, s.showDate))
             }
             Section {
+                Toggle("Send anonymous usage count", isOn: binding(\.usagePing, s.usagePing))
+            } footer: {
+                Text("At most once a day, DH Launcher sends a count with a random ID that changes every month, so we know how many people use it. It sends nothing about your apps or your list.")
+            }
+            Section {
                 LabeledContent("Version", value: Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "")
             } footer: {
                 Text("Free and open source. Inspired by Olauncher for Android; no code is shared.")

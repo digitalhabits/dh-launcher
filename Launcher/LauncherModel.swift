@@ -24,6 +24,7 @@ final class LauncherModel {
     var sheet: Sheet?
 
     private let store: LauncherStore
+    private let pinger = UsagePinger()
 
     init(store: LauncherStore = .shared()) {
         self.store = store
@@ -94,6 +95,11 @@ final class LauncherModel {
         }
     }
 
+    /// Called when the scene comes to the front (opened, or a widget tap).
+    func didBecomeActive() {
+        pinger.sendIfDue(enabled: settings.usagePing)
+    }
+
     /// Called when the scene goes to the background: whatever we were doing,
     /// the next time the user sees the app it should be the drawer.
     func didEnterBackground() {
@@ -146,9 +152,11 @@ final class LauncherModel {
 
 
     func updateSettings(_ change: (inout LauncherSettings) -> Void) {
+        let pingWasOn = settings.usagePing
         change(&settings)
         store.saveSettings(settings)
         WidgetCenter.shared.reloadAllTimelines()
+        if settings.usagePing && !pingWasOn { pinger.sendIfDue(enabled: true) }
     }
 
     func item(id: UUID) -> LauncherItem? {
