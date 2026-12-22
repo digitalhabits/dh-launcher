@@ -37,7 +37,7 @@ Home-screen swipe gestures, double-tap to lock, setting the wallpaper, auto-disc
 - No third-party dependencies.
 - Bundle ID prefix and development team are placeholders in `project.yml` (`org.example.dhlauncher`, empty team). The owner sets the real ones. Simulator builds must work without a team.
 - `git init` in this folder. Do not commit unless asked.
-- Licence: all rights reserved until the owner picks a licence.
+- Licence: GPL-3.0-only (see `LICENSE` and `NOTICE.md`).
 
 ### Targets
 
@@ -166,4 +166,4 @@ These do not block implementation; placeholders are in place.
 
 1. App name.
 2. Bundle ID prefix and Apple developer team.
-3. Licence: to be decided (all rights reserved for now).
+3. Licence: GPL-3.0-only.
