@@ -93,7 +93,12 @@ the app looks the item up in the shared App Group store, shows a plain black
 screen and calls `UIApplication.open` on the item's real URL. When you come
 back to the app later, it shows your list.
 
-## Contributing catalog entries
+## Contributing
+
+Issues and pull requests are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md)
+first: we ask you to accept a short contributor agreement.
+
+### Contributing catalog entries
 
 `catalog.json` is a list of entries like:
 
@@ -139,6 +144,13 @@ localisation and App Store release.
 - Name on the App Store and on the phone: **DH Launcher**.
 - Bundle ID `org.digitalhabits.launcher` (widget `org.digitalhabits.launcher.widget`,
   App Group `group.org.digitalhabits.launcher`), team Centre for Digital Habits CIC.
-- Licence: All rights reserved.
 - `scripts/upload-app-store.sh` archives and uploads a build. See
   `store-listing/SUBMISSION.md` for the rest.
+
+## Licence
+
+Copyright © Centre for Digital Habits CIC and contributors.
+
+The code is licensed under the GNU General Public License, version 3 only
+(`GPL-3.0-only`). See [`LICENSE`](LICENSE). The licence does not cover our name,
+logos and icons, or those of others. See [`NOTICE.md`](NOTICE.md).
