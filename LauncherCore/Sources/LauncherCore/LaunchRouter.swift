@@ -41,10 +41,11 @@ public enum LaunchRouter {
     }()
 
     /// The real URL to open for a target, or nil if it cannot form a valid URL.
-    public static func destination(for target: LaunchTarget) -> URL? {
+    public static func destination(for target: LaunchTarget, now: Date = Date()) -> URL? {
         switch target {
         case .urlScheme(let raw):
-            return schemeURL(raw)
+            guard let url = schemeURL(raw) else { return nil }
+            return calendarToday(url, now: now) ?? url
         case .shortcut(let name):
             let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
             guard !trimmed.isEmpty,
@@ -55,6 +56,13 @@ public enum LaunchRouter {
             guard let s = url.scheme?.lowercased(), s == "https" || s == "http" else { return nil }
             return url
         }
+    }
+
+    /// Calendar reads its link as seconds since 1 January 2001, so a link with no
+    /// time opens on that day. Add the time now, so it opens on today.
+    private static func calendarToday(_ url: URL, now: Date) -> URL? {
+        guard ["calshow:", "calshow://"].contains(url.absoluteString.lowercased()) else { return nil }
+        return URL(string: "calshow:\(Int(now.timeIntervalSinceReferenceDate))")
     }
 
     /// Accepts "spotify://", "spotify:", "spotify" or a full URL like "maps://?q=x".

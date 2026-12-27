@@ -80,4 +80,14 @@ struct RouterTests {
     @Test func suggestedShortcutName() {
         #expect(LaunchRouter.suggestedShortcutName(forApp: " Spotify ") == "Open Spotify")
     }
+
+    @Test("The Calendar link opens on today, not on 1 January 2001", arguments: ["calshow://", "calshow:", "calshow"])
+    func calendarOpensToday(raw: String) {
+        let now = Date(timeIntervalSinceReferenceDate: 820_000_000.7)
+        #expect(LaunchRouter.destination(for: .urlScheme(raw), now: now)?.absoluteString == "calshow:820000000")
+    }
+
+    @Test func calendarLinkWithATimeIsKept() {
+        #expect(LaunchRouter.destination(for: .urlScheme("calshow:12345"))?.absoluteString == "calshow:12345")
+    }
 }
