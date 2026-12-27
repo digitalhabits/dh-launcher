@@ -49,6 +49,7 @@ struct DrawerView: View {
             .contentMargins(.top, 48, for: .scrollContent)
 
             footer
+            supportLink
         }
         .confirmationDialog(
             "Remove \(pendingDelete.map { settings.displayName($0.name) } ?? "")?",
@@ -109,5 +110,23 @@ struct DrawerView: View {
         .font(model.settings.font(size: 15, weight: .regular))
         .foregroundStyle(palette.secondary)
         .accessibilityIdentifier("drawer.footer.\(title)")
+    }
+
+    /// The same quiet link as in Digital Habits: Focus. It opens the website in the browser.
+    private var supportLink: some View {
+        Link(destination: URL(string: "https://digitalhabits.org/support")!) {
+            HStack(spacing: 6 * LauncherSettings.screenScale) {
+                Image(systemName: "heart")
+                    .font(.system(size: 12 * LauncherSettings.screenScale, weight: .medium))
+                    .accessibilityHidden(true)
+                Text("Support the Centre for Digital Habits")
+            }
+            .padding(.horizontal, 11 * LauncherSettings.screenScale)
+            .frame(minHeight: 44 * LauncherSettings.screenScale)
+            .contentShape(Rectangle())
+        }
+        .font(model.settings.font(size: 13, weight: .regular))
+        .foregroundStyle(palette.secondary)
+        .accessibilityIdentifier("drawer.support")
     }
 }

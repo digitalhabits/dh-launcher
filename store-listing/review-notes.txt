@@ -18,5 +18,8 @@ A widget can only open its own app (WidgetKit Link and widgetURL). So a tap open
 Shortcuts
 For apps with no URL scheme, the app tells the user how to make a Shortcut with the "Open App" action and opens it with shortcuts://run-shortcut?name=... The app does not make or change Shortcuts itself.
 
+Support link
+"Support the Centre for Digital Habits" at the bottom of the app opens our website, https://digitalhabits.org/support, in the browser. The app itself takes no payments, and no feature depends on it.
+
 Privacy
 The app collects no personal data. Its only network request is an anonymous daily usage count (product, platform and a random ID that changes every month) to plan.digitalhabits.org, which the user can turn off in Settings. Item names and settings are stored in the app's App Group container on the device. The app does not list installed apps and does not use canOpenURL.
