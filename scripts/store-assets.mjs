@@ -129,7 +129,7 @@ function researchSlide() {
       </div>
       <div class="card">
         <h3>Your data stays with you</h3>
-        <div>${icon("lock", 48)}<span>Your list is kept on your ${IPAD ? "iPad" : "iPhone"}. The app collects zero user data.</span></div>
+        <div>${icon("lock", 48)}<span>Your list is kept on your ${IPAD ? "iPad" : "iPhone"}. No personal data, just an anonymous daily count that you can turn off.</span></div>
         <div>${icon("code-xml", 48)}<span>Free, and the source code is public on GitHub.</span></div>
       </div>
     </div>

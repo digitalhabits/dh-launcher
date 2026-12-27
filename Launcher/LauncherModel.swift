@@ -67,9 +67,9 @@ final class LauncherModel {
     static var starterItems: [LauncherItem] {
         [
             LauncherItem(name: "Messages", target: .urlScheme("sms:")),
-            LauncherItem(name: "Phone", target: .urlScheme("mobilephone://")),
             LauncherItem(name: "Maps", target: .urlScheme("maps://")),
             LauncherItem(name: "Calendar", target: .urlScheme("calshow://")),
+            LauncherItem(name: "Phone", target: .urlScheme("mobilephone://")),
         ]
     }
 

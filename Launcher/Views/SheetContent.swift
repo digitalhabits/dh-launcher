@@ -57,13 +57,19 @@ struct TestLaunchButton: View {
     @State private var failed = false
 
     var body: some View {
-        Button(title) {
+        Button {
             guard let target, let url = LaunchRouter.destination(for: target) else {
                 failed = true
                 return
             }
             openURL(url) { accepted in failed = !accepted }
+        } label: {
+            // A filled-in button, so it doesn't read as plain text (the app's accent colour is white).
+            Label(title, systemImage: "play.fill")
+                .frame(maxWidth: .infinity)
         }
+        .buttonStyle(.bordered)
+        .tint(.blue)
         .disabled(target == nil)
         .alert("Couldn't open it", isPresented: $failed) {
             Button("OK", role: .cancel) {}

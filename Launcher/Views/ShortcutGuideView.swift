@@ -17,12 +17,15 @@ struct ShortcutGuideView: View {
     @State private var name: String
     /// Set when editing an existing item whose shortcut may have another name.
     private let fixedShortcutName: String?
+    /// The final button's verb: "Add" when adding, "Use" when replacing an item's target from Edit.
+    private let saveVerb: String
     @State private var copied = false
     @Environment(\.openURL) private var openURL
     @FocusState private var nameFocused: Bool
 
-    init(kind: ShortcutKind, name: String = "", shortcutName: String? = nil, onSave: ((LauncherItem) -> Void)?) {
+    init(kind: ShortcutKind, name: String = "", shortcutName: String? = nil, saveVerb: String = "Add", onSave: ((LauncherItem) -> Void)?) {
         self.kind = kind
+        self.saveVerb = saveVerb
         self.onSave = onSave
         self.fixedShortcutName = shortcutName
         _name = State(initialValue: name)
@@ -97,7 +100,7 @@ struct ShortcutGuideView: View {
                 TestLaunchButton(title: "Test", target: .shortcut(name: shortcutName))
                     .accessibilityIdentifier("shortcutGuide.test")
                 if let onSave {
-                    Button(trimmed.isEmpty ? "Add" : "Add \(trimmed)") {
+                    Button(trimmed.isEmpty ? saveVerb : "\(saveVerb) \(trimmed)") {
                         onSave(LauncherItem(name: trimmed, target: .shortcut(name: shortcutName)))
                     }
                     .disabled(trimmed.isEmpty)
