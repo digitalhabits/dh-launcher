@@ -149,7 +149,7 @@ const SLIDES = [
       shot: "picker" }) },
   { id: "03-every-app", html: () => appSlide({
       heading: "Works with every app",
-      sub: "a one-step Shortcut opens apps without a link, and the app shows you how",
+      sub: "pick common ones from a list, and the app shows you how to add any other",
       shot: "shortcut", phoneTop: 880 }) },
   { id: "04-make-it-yours", html: () => appSlide({
       heading: "Make it yours",
