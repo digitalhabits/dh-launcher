@@ -11,7 +11,7 @@ final class LauncherModel {
     enum Phase: Equatable {
         /// Normal UI: the drawer and its sheets.
         case drawer
-        /// Handing off to another app: plain black screen only.
+        /// Handing off to another app: a plain screen in the theme's colour only.
         case forwarding
         /// The target refused to open.
         case failed(LauncherItem)
@@ -22,18 +22,42 @@ final class LauncherModel {
     var phase: Phase = .drawer
     /// The sheet shown over the drawer, if any.
     var sheet: Sheet?
+    /// The first-launch page to show in place of the drawer. Only for new installs.
+    private(set) var onboardingPage: Onboarding.Page?
 
     private let store: LauncherStore
     private let pinger = UsagePinger()
+    private let onboarding = Onboarding()
 
     init(store: LauncherStore = .shared()) {
         self.store = store
         self.items = store.loadItems()
         self.settings = store.loadSettings()
         if !store.hasSavedItems {
+            onboarding.start()
             items = Self.starterItems
             persistItems()
         }
+        onboardingPage = onboarding.page
+    }
+
+    // MARK: First launch
+
+    /// The welcome's Continue. The usage count waits for this on a new install.
+    func acceptEula() {
+        onboarding.acceptEula()
+        onboardingPage = onboarding.page
+        sendUsagePing()
+    }
+
+    func finishOnboarding() {
+        onboarding.finish()
+        onboardingPage = nil
+    }
+
+    private func sendUsagePing() {
+        guard onboardingPage != .welcome else { return }
+        pinger.sendIfDue(enabled: settings.usagePing)
     }
 
     /// What a fresh install starts with: the four apps most people need from
@@ -85,7 +109,7 @@ final class LauncherModel {
     }
 
     /// If the hand-off reported success but we are still frontmost after a
-    /// moment (nothing visible opened), don't leave the user on a black screen.
+    /// moment (nothing visible opened), don't leave the user on an empty screen.
     private func scheduleForwardingFallback() {
         Task { [weak self] in
             try? await Task.sleep(for: .seconds(3))
@@ -97,7 +121,7 @@ final class LauncherModel {
 
     /// Called when the scene comes to the front (opened, or a widget tap).
     func didBecomeActive() {
-        pinger.sendIfDue(enabled: settings.usagePing)
+        sendUsagePing()
     }
 
     /// Called when the scene goes to the background: whatever we were doing,
@@ -156,7 +180,7 @@ final class LauncherModel {
         change(&settings)
         store.saveSettings(settings)
         WidgetCenter.shared.reloadAllTimelines()
-        if settings.usagePing && !pingWasOn { pinger.sendIfDue(enabled: true) }
+        if settings.usagePing && !pingWasOn { sendUsagePing() }
     }
 
     func item(id: UUID) -> LauncherItem? {
@@ -172,6 +196,7 @@ final class LauncherModel {
 /// Sheets presented over the drawer.
 enum Sheet: Identifiable, Hashable {
     case add
+    case pickApps
     case edit(UUID)
     case settings
     case setupGuide
@@ -180,6 +205,7 @@ enum Sheet: Identifiable, Hashable {
     var id: String {
         switch self {
         case .add: "add"
+        case .pickApps: "pick"
         case .edit(let id): "edit-\(id)"
         case .settings: "settings"
         case .setupGuide: "setup"

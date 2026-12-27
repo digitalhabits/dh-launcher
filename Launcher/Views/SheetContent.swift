@@ -11,6 +11,9 @@ struct SheetContent: View {
             switch sheet {
             case .add:
                 AddItemView()
+            case .pickApps:
+                CatalogPickerView(editsList: true)
+                    .toolbar { DoneButton() }
             case .edit(let id):
                 if let item = model.item(id: id) {
                     EditItemView(item: item)

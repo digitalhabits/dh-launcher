@@ -26,8 +26,10 @@ struct AddItemView: View {
     }
 }
 
-/// Tick any number of common apps and add them in one go.
+/// Tick any number of common apps and add them in one go. During set-up, each
+/// tap changes the list at once instead, so the starter apps can be unticked.
 struct CatalogPickerView: View {
+    var editsList = false
     @Environment(LauncherModel.self) private var model
     @State private var query = ""
     @State private var picked: Set<CatalogEntry> = []
@@ -42,17 +44,20 @@ struct CatalogPickerView: View {
             ForEach(AppCatalog.search(catalog, query: query)) { entry in
                 let isAdded = added.contains(entry.scheme.lowercased())
                 Button {
-                    if picked.contains(entry) { picked.remove(entry) } else { picked.insert(entry) }
+                    if editsList {
+                        if isAdded { remove(entry) } else { model.add(Self.item(for: entry)) }
+                    } else if picked.contains(entry) { picked.remove(entry) } else { picked.insert(entry) }
                 } label: {
                     HStack {
                         Image(systemName: isAdded || picked.contains(entry) ? "checkmark.circle.fill" : "circle")
-                            .foregroundStyle(isAdded ? Color.secondary : (picked.contains(entry) ? Color.accentColor : Color.secondary))
-                        Text(entry.name).foregroundStyle(isAdded ? .secondary : .primary)
+                            .foregroundStyle(isAdded && !editsList ? Color.secondary : (isAdded || picked.contains(entry) ? Color.accentColor : Color.secondary))
+                        Text(entry.name).foregroundStyle(isAdded && !editsList ? .secondary : .primary)
                         Spacer()
-                        if isAdded { Text("added").font(.footnote).foregroundStyle(.secondary) }
+                        if isAdded && !editsList { Text("added").font(.footnote).foregroundStyle(.secondary) }
                     }
                 }
-                .disabled(isAdded)
+                .disabled(isAdded && !editsList)
+                .accessibilityAddTraits(isAdded || picked.contains(entry) ? .isSelected : [])
                 .accessibilityIdentifier("catalog.\(entry.name)")
             }
         }
@@ -60,10 +65,12 @@ struct CatalogPickerView: View {
         .navigationTitle("Pick apps")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
-            ToolbarItem(placement: .confirmationAction) {
-                Button(picked.isEmpty ? "Add" : "Add \(picked.count)") { addPicked() }
-                    .disabled(picked.isEmpty)
-                    .accessibilityIdentifier("catalog.add")
+            if !editsList {
+                ToolbarItem(placement: .confirmationAction) {
+                    Button(picked.isEmpty ? "Add" : "Add \(picked.count)") { addPicked() }
+                        .disabled(picked.isEmpty)
+                        .accessibilityIdentifier("catalog.add")
+                }
             }
         }
         .safeAreaInset(edge: .bottom) {
@@ -73,10 +80,21 @@ struct CatalogPickerView: View {
         }
     }
 
+    private static func item(for entry: CatalogEntry) -> LauncherItem {
+        LauncherItem(name: entry.name, target: .urlScheme(entry.scheme))
+    }
+
+    private func remove(_ entry: CatalogEntry) {
+        for item in model.items {
+            if case .urlScheme(let scheme) = item.target, scheme.lowercased() == entry.scheme.lowercased() {
+                model.delete(id: item.id)
+            }
+        }
+    }
+
     private func addPicked() {
         let entries = catalog.filter { picked.contains($0) } // catalog order (A–Z)
-        let items = entries.map { LauncherItem(name: $0.name, target: .urlScheme($0.scheme)) }
-        model.add(contentsOf: items)
+        model.add(contentsOf: entries.map(Self.item))
         model.sheet = nil
     }
 }

@@ -31,12 +31,17 @@ struct RootView: View {
             palette.background.ignoresSafeArea()
             switch model.phase {
             case .forwarding:
-                // Deliberately empty: the hand-off should read as a black flicker.
-                Color.black.ignoresSafeArea()
+                // Deliberately empty: the hand-off should read as a flicker in the theme's colour.
+                palette.background.ignoresSafeArea()
             case .failed(let item):
                 FailureView(item: item)
             case .drawer:
-                DrawerView()
+                // A widget tap still opens its app while this is unfinished.
+                if let page = model.onboardingPage {
+                    OnboardingView(page: page)
+                } else {
+                    DrawerView()
+                }
             }
         }
         .sheet(item: Binding(get: { model.sheet }, set: { model.sheet = $0 })) { sheet in

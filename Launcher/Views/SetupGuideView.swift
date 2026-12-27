@@ -4,16 +4,18 @@ import SwiftUI
 /// drawings), then how to use the app itself.
 struct SetupGuideView: View {
     private let name = Bundle.main.displayName
+    @Environment(LauncherModel.self) private var model
 
     var body: some View {
+        let theme = model.settings.theme
         ScrollView {
             VStack(alignment: .leading, spacing: 28) {
                 Text("Make it your home screen").font(.title3.weight(.semibold))
-                Text("iOS doesn't allow replacing the home screen, but you can get close: a black wallpaper, one page, and the \(name) widget on it.")
+                Text("iOS doesn't allow replacing the home screen, but you can get close: a plain \(theme.name) wallpaper, one page, and the \(name) widget on it.")
                     .foregroundStyle(.secondary)
 
-                GuideStep(n: 1, title: "Set a plain black wallpaper",
-                          text: "Settings › Wallpaper › Add New Wallpaper › Color. Drag to pure black, tap Add, then Set as Wallpaper Pair. (Or touch and hold the home screen and tap Edit › Edit Wallpaper.)") {
+                GuideStep(n: 1, title: "Set a plain \(theme.name) wallpaper",
+                          text: "\(WallpaperSteps.text(theme)) The widget is \(theme.name) too; you can change that in Settings › Theme.") {
                     PhoneSketch { EmptyView() }
                 }
                 GuideStep(n: 2, title: "Add the large widget",
@@ -32,6 +34,9 @@ struct SetupGuideView: View {
                           text: "Put \(name) in the dock as the only icon. Open it to change which apps are on the widget. For any other app, tap Search on the home screen.") {
                     PhoneSketch(dockIcon: true) { WidgetSketch(rows: 7) }
                 }
+
+                Text("Is the widget grey? Your home screen icons are set to Clear or Tinted. Touch and hold the home screen, tap Edit › Customize, and choose Default or Dark.")
+                    .font(.subheadline).foregroundStyle(.secondary)
 
                 Divider()
 
@@ -66,39 +71,6 @@ private struct GuideStep<Art: View>: View {
                 Text(text).font(.subheadline).foregroundStyle(.secondary)
             }
         }
-    }
-}
-
-/// A phone outline with a black screen.
-private struct PhoneSketch<Content: View>: View {
-    var dockIcon = false
-    @ViewBuilder let content: Content
-
-    var body: some View {
-        ZStack(alignment: .top) {
-            RoundedRectangle(cornerRadius: 12).fill(.black)
-            RoundedRectangle(cornerRadius: 12).stroke(Color.gray.opacity(0.6), lineWidth: 1.5)
-            content.padding(.top, 14).padding(.horizontal, 8)
-            if dockIcon {
-                VStack { Spacer(); RoundedRectangle(cornerRadius: 3).fill(.white).frame(width: 12, height: 12).padding(.bottom, 8) }
-            }
-        }
-        .frame(width: 70, height: 140)
-        .accessibilityHidden(true)
-    }
-}
-
-/// The widget: lines of "text" on black.
-private struct WidgetSketch: View {
-    let rows: Int
-    var body: some View {
-        VStack(alignment: .leading, spacing: 5) {
-            ForEach(0..<rows, id: \.self) { i in
-                Capsule().fill(.white.opacity(0.85))
-                    .frame(width: [30, 22, 26, 18, 28, 20, 24][i % 7], height: 3)
-            }
-        }
-        .frame(maxWidth: .infinity, alignment: .leading)
     }
 }
 

@@ -89,8 +89,8 @@ different `BUNDLE_PREFIX`.
 | `LauncherCore/Sources/LauncherCore/Resources/catalog.json` | Known apps and their URL schemes |
 
 How a widget tap works: the widget row links to `dhlauncher://open?id=<uuid>`;
-the app looks the item up in the shared App Group store, shows a plain black
-screen and calls `UIApplication.open` on the item's real URL. When you come
+the app looks the item up in the shared App Group store, shows a plain
+screen in the theme's colour and calls `UIApplication.open` on the item's real URL. When you come
 back to the app later, it shows your list.
 
 ## Contributing

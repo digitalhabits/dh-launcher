@@ -7,13 +7,19 @@ struct Palette {
     let background: Color
     let foreground: Color
     let secondary: Color
+    /// Longer grey text, with enough contrast to read.
+    let quiet: Color
+    /// A box on the background.
+    let card: Color
 
     init(_ theme: LauncherSettings.Theme) {
         switch theme {
         case .black:
             background = .black; foreground = .white; secondary = Color(white: 0.55)
+            quiet = Color(white: 0.65); card = Color(white: 0.09)
         case .white:
             background = .white; foreground = .black; secondary = Color(white: 0.45)
+            quiet = Color(white: 0.35); card = Color(white: 0.95)
         }
     }
 }
