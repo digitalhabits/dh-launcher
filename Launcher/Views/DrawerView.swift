@@ -90,22 +90,24 @@ struct DrawerView: View {
     }
 
     private var footer: some View {
-        VStack(alignment: .center, spacing: 10) {
-            HStack(spacing: 22 * LauncherSettings.screenScale) {
-                footerLink("change apps") { model.sheet = .add }
-                footerLink("how to use") { model.sheet = .setupGuide }
-                footerLink("settings") { model.sheet = .settings }
-            }
+        HStack(spacing: 0) {
+            footerLink("change apps") { model.sheet = .add }
+            footerLink("how to use") { model.sheet = .setupGuide }
+            footerLink("settings") { model.sheet = .settings }
         }
         .frame(maxWidth: .infinity)
-        .padding(.horizontal, 28)
-        .padding(.vertical, 10 * LauncherSettings.screenScale)
     }
 
+    /// The space around the words is part of the button, so it is easy to hit.
     private func footerLink(_ title: String, action: @escaping () -> Void) -> some View {
-        Button(title, action: action)
-            .font(model.settings.font(size: 15, weight: .regular))
-            .foregroundStyle(palette.secondary)
-            .accessibilityIdentifier("drawer.footer.\(title)")
+        Button(action: action) {
+            Text(title)
+                .padding(.horizontal, 11 * LauncherSettings.screenScale)
+                .frame(minHeight: 44 * LauncherSettings.screenScale)
+                .contentShape(Rectangle())
+        }
+        .font(model.settings.font(size: 15, weight: .regular))
+        .foregroundStyle(palette.secondary)
+        .accessibilityIdentifier("drawer.footer.\(title)")
     }
 }
