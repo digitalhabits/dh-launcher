@@ -92,7 +92,7 @@ struct DrawerView: View {
     private var footer: some View {
         VStack(alignment: .center, spacing: 10) {
             HStack(spacing: 22 * LauncherSettings.screenScale) {
-                footerLink("add app") { model.sheet = .add }
+                footerLink("change apps") { model.sheet = .add }
                 footerLink("how to use") { model.sheet = .setupGuide }
                 footerLink("settings") { model.sheet = .settings }
             }

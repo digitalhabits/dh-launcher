@@ -152,12 +152,6 @@ final class LauncherModel {
         persistItems()
     }
 
-    func add(contentsOf newItems: [LauncherItem]) {
-        guard !newItems.isEmpty else { return }
-        items.append(contentsOf: newItems)
-        persistItems()
-    }
-
     func update(_ item: LauncherItem) {
         guard let i = items.firstIndex(where: { $0.id == item.id }) else { return }
         items[i] = item

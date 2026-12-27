@@ -126,18 +126,18 @@ private struct SetupStepsView: View {
     var body: some View {
         let s = model.settings
         OnboardingPage {
-            Text("Set up in 3 steps")
+            Text(SetupSteps.title)
                 .font(s.font(size: 33, weight: .medium))
                 .accessibilityAddTraits(.isHeader)
 
-            step(1, "Choose your apps", listText) {
+            step(1, SetupSteps.apps, listText) {
                 PhoneSketch { ChecklistSketch() }
             } extra: {
                 Button("Choose apps") { model.sheet = .pickApps }
                     .buttonStyle(PillStyle(selected: false))
                     .accessibilityIdentifier("setup.chooseApps")
             }
-            step(2, "Pick black or white", "Then set a wallpaper to match. \(WallpaperSteps.text(s.theme))") {
+            step(2, SetupSteps.theme, SetupSteps.themeText(s.theme)) {
                 PhoneSketch { EmptyView() }
             } extra: {
                 HStack(spacing: gap(8)) {
@@ -145,7 +145,7 @@ private struct SetupStepsView: View {
                     themeButton("White", .white)
                 }
             }
-            step(3, "Add the large widget", "Touch and hold the home screen. Tap Edit › Add Widget, search for \(Bundle.main.displayName) and swipe to the large size.") {
+            step(3, SetupSteps.widget, SetupSteps.widgetText) {
                 PhoneSketch { WidgetSketch(rows: 4) }
             } extra: { EmptyView() }
         } footer: {

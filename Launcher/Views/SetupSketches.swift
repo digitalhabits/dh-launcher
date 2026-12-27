@@ -1,11 +1,20 @@
 import SwiftUI
 import LauncherCore
 
-/// How to set a plain wallpaper, in the words iOS uses (checked on iOS 26.5).
-/// Shared by the first-launch steps and "How to use".
-enum WallpaperSteps {
-    static func text(_ theme: LauncherSettings.Theme) -> String {
-        "Touch and hold the home screen. Tap Edit › Edit Wallpaper, then tap Color twice and pick \(theme.name)."
+/// The three set-up steps. The first launch and "How to use" both show these, so
+/// people find the same steps again. In the words iOS uses (checked on iOS 26.5).
+enum SetupSteps {
+    static let title = "Set up in 3 steps"
+    static let apps = "Choose your apps"
+    static let theme = "Pick black or white"
+    static let widget = "Add to your home screen"
+
+    static func themeText(_ theme: LauncherSettings.Theme) -> String {
+        "Then set a wallpaper to match. Touch and hold the home screen. Tap Edit › Edit Wallpaper, then tap Color twice and pick \(theme.name)."
+    }
+
+    static var widgetText: String {
+        "Touch and hold the home screen. Tap Edit › Add Widget, search for \(Bundle.main.displayName) and swipe to the large size."
     }
 }
 
@@ -18,7 +27,6 @@ extension LauncherSettings.Theme {
 
 /// A phone outline with a plain screen in the theme's colour.
 struct PhoneSketch<Content: View>: View {
-    var dockIcon = false
     @ViewBuilder let content: Content
     @Environment(\.palette) private var palette
 
@@ -27,9 +35,6 @@ struct PhoneSketch<Content: View>: View {
             RoundedRectangle(cornerRadius: 12).fill(palette.background)
             RoundedRectangle(cornerRadius: 12).stroke(Color.gray.opacity(0.6), lineWidth: 1.5)
             content.padding(.top, 14).padding(.horizontal, 8)
-            if dockIcon {
-                VStack { Spacer(); RoundedRectangle(cornerRadius: 3).fill(palette.foreground).frame(width: 12, height: 12).padding(.bottom, 8) }
-            }
         }
         .frame(width: 70, height: 140)
         .accessibilityHidden(true)

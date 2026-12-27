@@ -1,7 +1,7 @@
 import SwiftUI
 import LauncherCore
 
-/// Three ways to add: tick common apps, or make a one-step Shortcut for any app or website.
+/// Change what is on the list: tick or untick common apps, or make a one-step Shortcut for any app or website.
 struct AddItemView: View {
     @Environment(LauncherModel.self) private var model
 
@@ -12,10 +12,10 @@ struct AddItemView: View {
                 NavigationLink("Add any app") { ShortcutGuideView(kind: .app, onSave: save) }
                 NavigationLink("Add a website") { ShortcutGuideView(kind: .website, onSave: save) }
             } footer: {
-                Text("iOS doesn't let apps see what's installed, so you choose what goes on your widget. Any app or website that isn't in the common list takes a one-step Shortcut, and \(Bundle.main.displayName) shows you how.")
+                Text("iOS doesn't let apps see what's installed, so you choose what goes on your widget. Any app or website that isn't in the common list takes a one-step Shortcut, and \(Bundle.main.displayName) shows you how. To remove one of those, touch and hold its name in your list.")
             }
         }
-        .navigationTitle("Add app")
+        .navigationTitle("Change apps")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar { DoneButton() }
     }
@@ -26,13 +26,10 @@ struct AddItemView: View {
     }
 }
 
-/// Tick any number of common apps and add them in one go. During set-up, each
-/// tap changes the list at once instead, so the starter apps can be unticked.
+/// Tick common apps to add them, untick to remove them. Each tap saves at once.
 struct CatalogPickerView: View {
-    var editsList = false
     @Environment(LauncherModel.self) private var model
     @State private var query = ""
-    @State private var picked: Set<CatalogEntry> = []
     private let catalog = AppCatalog.bundled()
 
     var body: some View {
@@ -44,20 +41,15 @@ struct CatalogPickerView: View {
             ForEach(AppCatalog.search(catalog, query: query)) { entry in
                 let isAdded = added.contains(entry.scheme.lowercased())
                 Button {
-                    if editsList {
-                        if isAdded { remove(entry) } else { model.add(Self.item(for: entry)) }
-                    } else if picked.contains(entry) { picked.remove(entry) } else { picked.insert(entry) }
+                    if isAdded { remove(entry) } else { model.add(LauncherItem(name: entry.name, target: .urlScheme(entry.scheme))) }
                 } label: {
                     HStack {
-                        Image(systemName: isAdded || picked.contains(entry) ? "checkmark.circle.fill" : "circle")
-                            .foregroundStyle(isAdded && !editsList ? Color.secondary : (isAdded || picked.contains(entry) ? Color.accentColor : Color.secondary))
-                        Text(entry.name).foregroundStyle(isAdded && !editsList ? .secondary : .primary)
-                        Spacer()
-                        if isAdded && !editsList { Text("added").font(.footnote).foregroundStyle(.secondary) }
+                        Image(systemName: isAdded ? "checkmark.circle.fill" : "circle")
+                            .foregroundStyle(isAdded ? Color.accentColor : Color.secondary)
+                        Text(entry.name).foregroundStyle(.primary)
                     }
                 }
-                .disabled(isAdded && !editsList)
-                .accessibilityAddTraits(isAdded || picked.contains(entry) ? .isSelected : [])
+                .accessibilityAddTraits(isAdded ? .isSelected : [])
                 .accessibilityIdentifier("catalog.\(entry.name)")
             }
         }
@@ -65,12 +57,9 @@ struct CatalogPickerView: View {
         .navigationTitle("Pick apps")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
-            if !editsList {
-                ToolbarItem(placement: .confirmationAction) {
-                    Button(picked.isEmpty ? "Add" : "Add \(picked.count)") { addPicked() }
-                        .disabled(picked.isEmpty)
-                        .accessibilityIdentifier("catalog.add")
-                }
+            ToolbarItem(placement: .confirmationAction) {
+                Button("Done") { model.sheet = nil }
+                    .accessibilityIdentifier("catalog.done")
             }
         }
         .safeAreaInset(edge: .bottom) {
@@ -80,21 +69,11 @@ struct CatalogPickerView: View {
         }
     }
 
-    private static func item(for entry: CatalogEntry) -> LauncherItem {
-        LauncherItem(name: entry.name, target: .urlScheme(entry.scheme))
-    }
-
     private func remove(_ entry: CatalogEntry) {
         for item in model.items {
             if case .urlScheme(let scheme) = item.target, scheme.lowercased() == entry.scheme.lowercased() {
                 model.delete(id: item.id)
             }
         }
-    }
-
-    private func addPicked() {
-        let entries = catalog.filter { picked.contains($0) } // catalog order (A–Z)
-        model.add(contentsOf: entries.map(Self.item))
-        model.sheet = nil
     }
 }

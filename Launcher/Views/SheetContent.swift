@@ -12,8 +12,7 @@ struct SheetContent: View {
             case .add:
                 AddItemView()
             case .pickApps:
-                CatalogPickerView(editsList: true)
-                    .toolbar { DoneButton() }
+                CatalogPickerView()
             case .edit(let id):
                 if let item = model.item(id: id) {
                     EditItemView(item: item)
