@@ -4,8 +4,8 @@ What the app does
 The app is a home-screen widget plus the list of apps behind it. The user adds the apps they want (from a built-in list of URL schemes, or with a one-action Shortcut). Tapping a name in the widget or in the app opens that app.
 
 How to test
-1. Open the app. On a new install, a welcome screen shows first. Tick the box to accept the End User License Agreement and continue. No account is needed.
-2. The next screen shows the setup in 3 steps: choose apps, pick black or white, add the widget. You can change the apps and the colour there, or leave them as they are, and continue.
+1. Open the app. On a new install, a welcome screen shows first. Tick the box to accept the End User License Agreement and tap "Continue". No account is needed.
+2. The next screen shows the setup in 3 steps: choose apps, pick black or white, add the widget. You can change the apps and the colour there, or leave them as they are, and tap "Done".
 3. The list starts with Messages, Maps, Calendar and Phone. Tap "maps": Maps opens.
 4. Tap "change apps" > "Pick from common apps". Tap an app to add it, tap it again to remove it, then tap "Done".
 5. Go to the home screen, touch and hold, tap Edit > Add Widget, search for "DH Launcher", choose the large size and add it.

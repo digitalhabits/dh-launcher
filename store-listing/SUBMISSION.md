@@ -6,9 +6,9 @@ What is ready in this folder, and what only the owner can do.
 
 | Item | File |
 |---|---|
-| Screenshots, 6.9" iPhone (1320×2868), 5 slides in the To-Do style | `screenshots/iphone-6.9/en/` (made by `scripts/store-assets.mjs`) |
+| Screenshots, 6.9" iPhone (1320×2868), 5 slides in the To-Do style | `screenshots/iphone-6.9/en/`; App Store Connect takes the 6.3" copies (1206×2622) in `screenshots/iphone-6.3/en/` (made by `scripts/store-assets.mjs`) |
 | App Preview video, 6.9" iPhone (886×1920, 30 fps, 16.5 s, silent AAC) | `app-preview/iphone-6.9-en.mp4` |
-| Subtitle (29/30), promotional text (163/170), keywords (98/100), description | `subtitle.txt`, `promotional_text.txt`, `keywords.txt`, `description.txt` |
+| Subtitle (29/30), promotional text (133/170), keywords (98/100), description | `subtitle.txt`, `promotional_text.txt`, `keywords.txt`, `description.txt` |
 | Notes for App Review | `review-notes.txt` |
 | "What's New" text for version 0.2 | `whats-new.txt` |
 | Privacy policy (draft) | `privacy-policy.md` |
