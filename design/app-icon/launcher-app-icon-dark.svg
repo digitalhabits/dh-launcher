@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <!-- iOS dark icon. Transparent: iOS draws its own dark background. -->
+  <g fill="#FFFFFF">
+    <rect x="272" y="267" width="480" height="64" rx="32"/>
+    <rect x="340" y="409" width="344" height="64" rx="32"/>
+    <rect x="301" y="551" width="422" height="64" rx="32"/>
+    <rect x="374" y="693" width="276" height="64" rx="32"/>
+  </g>
+</svg>

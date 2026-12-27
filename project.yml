@@ -35,6 +35,9 @@ targets:
     platform: iOS
     sources:
       - Launcher
+      # The GPL text goes into the app, as the licence asks.
+      - path: LICENSE
+        buildPhase: resources
     dependencies:
       - package: LauncherCore
       - target: LauncherWidget
